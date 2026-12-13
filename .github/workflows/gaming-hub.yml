@@ -1,0 +1,35 @@
+
+name: Gaming Hub Automation
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gaming-hub:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Gaming Hub
+        run: python main.py
+        env:
+          DISCORD_FREE_GAMES: ${{ secrets.DISCORD_FREE_GAMES }}
+          DISCORD_PC_OFFERS: ${{ secrets.DISCORD_PC_OFFERS }}
+          DISCORD_CONSOLE_OFFERS: ${{ secrets.DISCORD_CONSOLE_OFFERS }}
+          DISCORD_WOW_NEWS: ${{ secrets.DISCORD_WOW_NEWS }}
+          DISCORD_UPCOMING_GAMES: ${{ secrets.DISCORD_UPCOMING_GAMES }}
